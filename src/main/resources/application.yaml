@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: quizone-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quizone
+    username: postgres
+    password: darshan
+    driver-class-name: org.postgresql.Driver
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: jropox7272@gmail.com
+    password: llbj nubo ddby jdls
+    properties:
+      mail:
+        debug: true
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        generate_statistics: true
+
+otp:
+  verification: Otp verification
+
+#jwt:
+#  secret: U5B6tdutFtRnIbRdZIFO-jU2cIzyjNR4Xc1VVAQGTi8asjhdbflhalhbdfLjhblHLBHBlhbvlhbLJBhbvlkhBBVH
+#  expiration: 3600000 # 1 hour in milliseconds
