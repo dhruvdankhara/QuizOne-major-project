@@ -17,22 +17,26 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(value = Exception.class)
     @ResponseBody
-    public ResponseEntity<Map<String, Object>> handleAllException(Exception e){
+    public ResponseEntity<Map<String, Object>> handleAllException(Exception e) {
         Map<String, Object> response = new HashMap<>();
         HttpStatus httpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
 
-        if (e instanceof BaseException baseEx){
+        if (e instanceof BaseException baseEx) {
             response.put("message", baseEx.getErrorMessage());
-            response.put("status",  baseEx.getStatus());
+            response.put("status", baseEx.getStatus());
             httpStatus = HttpStatus.valueOf(baseEx.getStatus());
-        }
-        else {
+        } else {
+            e.printStackTrace();
             response.put("message", e.getMessage());
             response.put("errorCode", "INTERNAL_ERROR");
             response.put("status", 500);
         }
         response.put("success", false);
         response.put("timestamp", LocalDateTime.now());
+
+        if (e instanceof BaseException) {
+            e.printStackTrace();
+        }
 
         return ResponseEntity.status(httpStatus).body(response);
     }

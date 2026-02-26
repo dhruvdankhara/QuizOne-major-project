@@ -1,4 +1,4 @@
-package com.app.quizone_backend.dto.request;
+package com.app.quizone_backend.dto.response;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;

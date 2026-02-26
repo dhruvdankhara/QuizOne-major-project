@@ -1,18 +1,18 @@
 spring:
   application:
-    name: ${SPRING_APP_NAME}
+    name: ${SPRING_APP_NAME:quizone-backend}
 
   datasource:
-    url: ${DB_URL}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
-    driver-class-name: ${DB_DRIVER}
+    url: jdbc:postgresql://localhost:5432/quizone
+    username: postgres
+    password: darshan
+    driver-class-name: org.postgresql.Driver
 
   mail:
-    host: ${MAIL_HOST}
-    port: ${MAIL_PORT}
-    username: ${MAIL_USERNAME}
-    password: ${MAIL_PASSWORD}
+    host: smtp.gmail.com
+    port: 587
+    username: jropox7272@gmail.com
+    password: llbjnuboddbyjdls
     properties:
       mail:
         debug: true
@@ -31,4 +31,9 @@ spring:
         generate_statistics: true
 
 otp:
-  verification: ${OTP_VERIFICATION}
+  verification: Otp verification
+
+app:
+  security:
+    jwt:
+      secret-key: "y2vTHmXnLBS3J/G2bsBnQknCTBwe2cKhE6Ebjpf5EVc="

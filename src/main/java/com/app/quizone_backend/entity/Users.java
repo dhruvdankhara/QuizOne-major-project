@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
-public class Users extends BaseEntity{
+public class Users {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String userId;
@@ -26,22 +26,19 @@ public class Users extends BaseEntity{
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
+    private String phoneNumber;
+
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private UsersRole usersRole;
 
     @Column(nullable = false)
     private boolean isVerified;
 
-    @PrePersist
-    public void prePersist() {
-        this.createdDate = LocalDateTime.now();
-        this.createdBy = getCurrentUsername();
-    }
-    @PreUpdate
-    public void onUpdate() {
-        this.updatedDate = LocalDateTime.now();
-        this.updatedBy = getCurrentUsername();
-    }
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
 
     public String getUserId() {
         return userId;
@@ -91,6 +88,14 @@ public class Users extends BaseEntity{
         this.password = password;
     }
 
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
     public UsersRole getUsersRole() {
         return usersRole;
     }
@@ -105,5 +110,21 @@ public class Users extends BaseEntity{
 
     public void setVerified(boolean verified) {
         isVerified = verified;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

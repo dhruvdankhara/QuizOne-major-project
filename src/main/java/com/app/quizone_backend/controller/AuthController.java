@@ -1,9 +1,9 @@
 package com.app.quizone_backend.controller;
 
 import com.app.quizone_backend.dto.request.*;
+import com.app.quizone_backend.dto.response.ApiResponse;
 import com.app.quizone_backend.dto.response.SignupResponse;
 import com.app.quizone_backend.dto.response.TokenResponse;
-import com.app.quizone_backend.entity.Users;
 import com.app.quizone_backend.enums.message.SuccessMessageEnum;
 import com.app.quizone_backend.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;

@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users_role")
-public class UsersRole extends BaseEntity{
+public class UsersRole {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String userRoleId;
@@ -15,20 +15,9 @@ public class UsersRole extends BaseEntity{
     @JoinColumn(name = "user_id", nullable = false)
     private Users user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "role_id", nullable = false)
     private Roles role;
-
-    @PrePersist
-    public void prePersist() {
-        this.createdDate = LocalDateTime.now();
-        this.createdBy = getCurrentUsername();
-    }
-    @PreUpdate
-    public void onUpdate() {
-        this.updatedDate = LocalDateTime.now();
-        this.updatedBy = getCurrentUsername();
-    }
 
     public String getUserRoleId() {
         return userRoleId;

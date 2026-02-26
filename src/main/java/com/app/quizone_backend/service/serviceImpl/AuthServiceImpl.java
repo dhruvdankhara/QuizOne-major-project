@@ -24,7 +24,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
@@ -54,7 +56,11 @@ public class AuthServiceImpl implements AuthService {
     @Autowired
     private OtpRepository otpRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     @Override
+    @Transactional
     public SignupResponse signup(SignupRequest signupRequest) {
         if (usersRepository.existsByEmail(signupRequest.getEmail())){
             throw new DuplicateEntryException(DuplicateEntryException.DuplicateEntry.EMAIL_ALREADY_EXISTS);
@@ -64,7 +70,7 @@ public class AuthServiceImpl implements AuthService {
             throw new DuplicateEntryException(DuplicateEntryException.DuplicateEntry.USERNAME_ALREADY_EXISTS);
         }
 
-        Roles role = rolesRepository.findByRoleName(RoleType.SUPER_ADMIN.name())
+        Roles role = rolesRepository.findByRoleName(RoleType.ADMIN.name())
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFound.ROLE_NOT_FOUND));
 
         Users user = new Users();
@@ -72,7 +78,9 @@ public class AuthServiceImpl implements AuthService {
         user.setUserName(signupRequest.getUserName());
         user.setFirstName(signupRequest.getFirstName());
         user.setLastName(signupRequest.getLastName());
-        user.setPassword(signupRequest.getPassword());
+        user.setPassword(passwordEncoder.encode(signupRequest.getPassword()));
+        user.setPhoneNumber(signupRequest.getPhoneNumber());
+        user.setCreatedAt(LocalDateTime.now());
         Users savedUser = usersRepository.save(user);
 
         UsersRole usersRole = new UsersRole();
@@ -90,6 +98,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
     public TokenResponse login(LoginRequest loginRequest) {
         Users user = usersRepository.findByEmail(loginRequest.getEmail())
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFound.USER_NOT_FOUND));
@@ -118,6 +127,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
     public TokenResponse verifyOtp(OtpVerificationRequest otpVerificationRequest) {
         if (otpVerificationRequest.getOtp() == null || otpVerificationRequest.getOtp().isBlank()){
             throw new BadRequestException(BadRequestException.BadRequest.OTP_IS_REQUIRED);
@@ -152,6 +162,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
     public TokenResponse refreshAccessToken(RefreshTokenRequest refreshTokenRequest) {
         RefreshToken refreshToken = refreshTokenService.verifyRefreshToken(refreshTokenRequest.getRefreshToken());
 

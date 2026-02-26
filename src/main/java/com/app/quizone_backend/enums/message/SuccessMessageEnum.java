@@ -4,7 +4,8 @@ public enum SuccessMessageEnum {
     USER_SIGNUP_SUCCESSFULLY("User signup successfully!"),
     USER_LOGIN_SUCCESSFULLY("User login successfully!"),
     OTP_VERIFICATION_SUCCESSFULLY("OTP verification successfully!"),
-    TOKEN_REFRESH_SUCCESSFULLY("Token refresh successfully!"),;
+    TOKEN_REFRESH_SUCCESSFULLY("Token refresh successfully!"),
+    QUIZ_CREATED_SUCCSEFULLY("Quiz created successfully!");
 
     private String value;
 

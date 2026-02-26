@@ -14,7 +14,8 @@ public class NotFoundException extends BaseException {
         PERMISSION_NOT_FOUND("404", "Permission not found!", "Permission not found!"),
         ROLE_NOT_FOUND("404", "Role not found!", "Role not found!"),
         OTP_NOTFOUND("404", "OTP not found!", "OTP not found!"),
-        REFRESH_TOKEN_NOT_FOUND("404", "Refresh token not found!", "Refresh token not found!"),;
+        REFRESH_TOKEN_NOT_FOUND("404", "Refresh token not found!", "Refresh token not found!"),
+        USER_HAS_NO_ANY_ROLE("404", "User has no any role!", "User has no any role!"),;
 
         private String statusCode;
         private String errorMessage;

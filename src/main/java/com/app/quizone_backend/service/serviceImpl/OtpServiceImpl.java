@@ -15,6 +15,9 @@ import org.thymeleaf.context.Context;
 import java.time.LocalDateTime;
 import java.util.Random;
 
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
 public class OtpServiceImpl implements OtpService {
 
@@ -31,6 +34,7 @@ public class OtpServiceImpl implements OtpService {
     private EmailService emailService;
 
     @Override
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void generateOtp(Users user) {
         int code = new Random().nextInt(999999 - 111111 + 1) + 111111;
 

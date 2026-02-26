@@ -14,7 +14,9 @@ public class UnauthorizedException extends BaseException {
     public enum Unauthorized {
         EMAIL_NOT_VERIFIED("401", "Email not verified", "Email not verified"),
         PASSWORD_INCORRECT("401", "Password is incorrect", "Password is incorrect"),
-        TOKEN_EXPIRED("401", "Token has expired", "Token has expired"),;
+        TOKEN_EXPIRED("401", "Token has expired", "Token has expired"),
+        USER_INVALID("401", "User is invalid", "User is invalid"),
+        USER_HAS_NO_REQUIRED_ROLE("401", "User does not have the required role", "User does not have the required role");
 
         private String statusCode;
         private String errorMessage;
